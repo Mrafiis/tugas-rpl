@@ -80,7 +80,7 @@ require_once "includes/sidebar.php";
                 <i class="bi bi-list fs-4"></i>
             </button>
             <div class="page-heading">
-                <h2>Dashboard</h2>
+                <h2>Dashboarddd</h2>
                 <p>Ringkasan aktivitas Warung Bu Ros</p>
             </div>
         </div>
