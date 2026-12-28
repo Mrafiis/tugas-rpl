@@ -1,6 +1,7 @@
 <?php
 require_once "../includes/auth.php";
 require_once "../config/database.php";
+require_once "../includes/paging.php";
 
 if (!in_array($_SESSION["role"], ["owner", "petugas"], true)) {
     http_response_code(403);
@@ -101,7 +102,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["utang_message"] =
                 "Pembayaran berhasil dicatat.";
             $_SESSION["utang_message_type"] = "success";
-            header("Location: utang.php");
+            // Tetap di halaman dan pencarian yang sama
+            header("Location: " . $_SERVER["REQUEST_URI"]);
             exit;
         } catch (Throwable $e) {
             if ($pdo->inTransaction()) {
@@ -151,21 +153,29 @@ $totalPaid = $pdo->query(
      WHERE status = 'lunas'"
 )->fetchColumn();
 
-// Daftar utang
-$debts = $pdo->query(
-    "SELECT
-        d.*,
-        c.nama AS nama_pelanggan,
-        c.no_hp,
-        s.nomor_transaksi
-     FROM debts d
+// Daftar utang: pencarian + paging
+$cari = trim($_GET["q"] ?? "");
+$kunci = "%" . $cari . "%";
+$filter = "FROM debts d
      JOIN customers c ON d.customer_id = c.id
      LEFT JOIN sales s ON d.sale_id = s.id
+     WHERE c.nama LIKE ? OR c.no_hp LIKE ?";
+
+$stmt = $pdo->prepare("SELECT COUNT(*) $filter");
+$stmt->execute([$kunci, $kunci]);
+$p = ambilPaging($stmt->fetchColumn());
+
+$stmt = $pdo->prepare(
+    "SELECT d.*, c.nama AS nama_pelanggan, c.no_hp, s.nomor_transaksi
+     $filter
      ORDER BY
         CASE WHEN d.status = 'lunas' THEN 1 ELSE 0 END,
         d.tenggat ASC,
-        d.id DESC"
-)->fetchAll();
+        d.id DESC
+     LIMIT {$p['mulai']}, {$p['per']}"
+);
+$stmt->execute([$kunci, $kunci]);
+$debts = $stmt->fetchAll();
 
 // Riwayat 20 pembayaran terakhir
 $paymentHistory = $pdo->query(
@@ -251,7 +261,10 @@ require_once "../includes/sidebar.php";
 
     <!-- Daftar utang -->
     <div class="content-card">
-        <h5 class="mb-4">Daftar Utang Pelanggan</h5>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <h5 class="mb-0">Daftar Utang Pelanggan</h5>
+            <?php formCari($cari, $p["per"], "Cari nama / no. HP..."); ?>
+        </div>
         <div class="table-responsive">
             <table class="table table-hover">
                 <thead>
@@ -377,13 +390,14 @@ require_once "../includes/sidebar.php";
                 <?php else: ?>
                     <tr>
                         <td colspan="7" class="text-center text-muted py-4">
-                            Belum ada catatan utang pelanggan.
+                            <?= $cari !== "" ? "Pelanggan tidak ditemukan." : "Belum ada catatan utang pelanggan." ?>
                         </td>
                     </tr>
                 <?php endif; ?>
                 </tbody>
             </table>
         </div>
+        <?php tombolHalaman($p, $cari); ?>
     </div>
 
  <!-- bagian riwayat pembayaran utang terakhir -->
