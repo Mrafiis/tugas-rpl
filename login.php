@@ -108,7 +108,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     Masuk ke Dashboard
                 </button>
             </form>
+            <a href="lupa_password.php" class="d-block text-center small mt-3">Lupa password?</a>
         </div>
     </div>
+    <script>
+document.querySelectorAll('input[type="password"]').forEach(function (input) {
+    const grup = document.createElement('div');
+    grup.className = 'input-group';
+    if (input.classList.contains('mb-3')) {
+        input.classList.remove('mb-3');
+        grup.classList.add('mb-3');
+    }
+    input.before(grup);
+
+    const tombol = document.createElement('button');
+    tombol.type = 'button';
+    tombol.className = 'btn btn-outline-secondary';
+    tombol.textContent = '👁';
+    tombol.setAttribute('aria-label', 'Lihat password');
+    tombol.onclick = function () {
+        const tersembunyi = input.type === 'password';
+        input.type = tersembunyi ? 'text' : 'password';
+        tombol.textContent = tersembunyi ? '🙈' : '👁';
+    };
+
+    grup.append(input, tombol);
+});
+</script>
   </body>
 </html>
