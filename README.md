@@ -4,7 +4,9 @@ Sistem Informasi Penjualan dan Inventaris berbasis web untuk mencatat transaksi,
 
 ## Pengguna
 
-Aplikasi ini dipakai oleh Bu Ros (pemilik warung) dan  petugas yang akan bekerja di warung Bu Ros. Keduanya memiliki akses yang berbeda (owner) dan (petugas).
+Aplikasi ini memakai dua peran:
+
+- **Owner:** Bu Ros, dengan akses ke semua halaman.
 
 ## Fitur
 
@@ -18,8 +20,6 @@ Aplikasi ini dipakai oleh Bu Ros (pemilik warung) dan  petugas yang akan bekerja
 - **Manajemen Pengguna:** menambah akun Owner.
 
 ## Hak Akses
-
-Akun yang ditambahkan lewat aplikasi selalu berperan Owner. Role Petugas masih ada di database dengan akses terbatas.
 
 | Halaman | Owner | Petugas |
 |---|:---:|:---:|
@@ -72,6 +72,8 @@ Akun login tersimpan di tabel `users`. Minta username dan password ke anggota ti
 
 ## Keterbatasan Saat Ini
 
+- Akun yang ditambahkan lewat aplikasi selalu berperan Owner, jadi akun Petugas belum bisa dibuat dari aplikasi.
+- Menu **Menu** dan **Laporan Penjualan** tetap tampil untuk Petugas, walaupun aksesnya ditolak.
 - Belum ada fitur lupa atau ganti password.
 - Path `script.js` di `includes/footer.php` masih mengarah ke `/warung-buros/`, sehingga tombol sidebar di layar kecil belum berfungsi.
 
@@ -79,4 +81,7 @@ Akun login tersimpan di tabel `users`. Minta username dan password ke anggota ti
 
 | Nama | NIM | Peran |
 |---|---|---|
-| _(isi)_ | _(isi)_ | _(isi)_ |
+| Meisya Salsabila | 2441026 | Pewawancara dan Pemeriksa Data |
+| Muhammad Rafi Istikharus Sadat |2441031 | Analisis Kebutuhan dan Penyusun Instrumen |
+| Rizqi Maulana Nugraha | 2441082 | Dokumentator dan Pengamat Proses |
+|Siti Nur Agnia |2441044 | Koordinator |
