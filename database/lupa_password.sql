@@ -10,4 +10,4 @@ CREATE TABLE password_resets (
 ) ENGINE=InnoDB;
 
 --Nanti ganti dengan nomor WA asli pemilik akun
-UPDATE users SET no_hp = '08xxxxxxxxx' WHERE username = 'agnia123';
+UPDATE users SET no_hp = '08xxxxxxxxx' WHERE username = 'ros123';
